@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vue Basics</title>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <script src="app.js" defer></script>
+</head>
+
+<body>
+  <header>
+    <h1>Monster Slayer</h1>
+  </header>
+  <div id="game">
+    <div v-if="!winner">
+      <section id="monster" class="container">
+        <h2>Monster Health</h2>
+        <div class="healthbar">
+          <div class="healthbar__value" :style="monsterHealthStyle"></div>
+        </div>
+      </section>
+      <section id="player" class="container">
+        <h2>Your Health</h2>
+        <div class="healthbar">
+          <div class="healthbar__value" :style="userHealthStyle"></div>
+        </div>
+      </section>
+    </div>
+    <section class="container" v-else>
+      <h2>Game over!</h2>
+      <p>{{winner}} WON!</p>
+      <button @click="resetGame">RETRY</button>
+    </section>
+
+    <section id="controls">
+      <button :disabled="winner" @click="userMove('ATTACK')">ATTACK</button>
+      <button :disabled="winner || isSpecialAttackDisable" @click="userMove('SPECIAL ATTACK')">SPECIAL ATTACK</button>
+      <button :disabled="winner" @click="userMove('HEAL')">HEAL</button>
+      <button :disabled="winner" @click="userMove('SURREND')">SURRENDER</button>
+    </section>
+    <section id="log" class="container" v-if="battleLog.length > 0">
+      <h2>Battle Log</h2>
+      <ul>
+        <li v-for="(log, index) in battleLog" :key="index">
+          <strong>Round {{index + 1}}:</strong>
+          <h3>USER</h3>
+          <p>{{log.userMove}} for {{log.userAmount}}</p>
+          <h3>MONSTER</h3>
+          <p>{{log.monsterMove}} for {{log.monsterAmount}}</p>
+        </li>
+      </ul>
+    </section>
+  </div>
+</body>
+
+</html>
